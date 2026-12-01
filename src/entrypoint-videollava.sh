@@ -10,7 +10,7 @@
 
 # python3 src/inference/inference-videollava.py power_mode 15W
 
-python3 src/inference/inference-videollava.py power_mode 30W
+# python3 src/inference/inference-videollava.py power_mode 30W
 
 # python3 src/inference/inference-videollava.py power_mode 40W
 

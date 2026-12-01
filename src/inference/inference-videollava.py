@@ -48,6 +48,14 @@ model_quantization_level = options[test_mode][test_args]["model_quantization_lev
 input_size = options[test_mode][test_args]["input_size"]
 
 
+print(f"\ntest_mode: {test_mode}")
+print(f"test_args: {test_args}")
+print(f"model_path: {model_path}")
+print(f"preproc_path: {preproc_path}")
+print(f"output_tokens: {output_tokens}")
+print(f"model_quantization_level: {model_quantization_level}")
+print(f"input_size: {input_size}\n")
+
 # load model and processor
 
 # Quantization config using BitsAndBytesConfig
@@ -59,7 +67,7 @@ quant_config = BitsAndBytesConfig(
 )
 
 device = "cuda:0"
-processor = VideoLlavaProcessor.from_pretrained(model_path)
+processor = VideoLlavaProcessor.from_pretrained(preproc_path)
 model = VideoLlavaForConditionalGeneration.from_pretrained(
     model_path,
     device_map={"": device},
@@ -71,15 +79,6 @@ model = VideoLlavaForConditionalGeneration.from_pretrained(
 annotation_json = f"datasets/BDD-X-Annotations-finetune-test-{input_size}.json"
 with open(annotation_json, 'r') as f:
     annotations = json.load(f)
-
-
-print(f"\ntest_mode: {test_mode}")
-print(f"test_args: {test_args}")
-print(f"model_path: {model_path}")
-print(f"preproc_path: {preproc_path}")
-print(f"output_tokens: {output_tokens}")
-print(f"model_quantization_level: {model_quantization_level}")
-print(f"input_size: {input_size}\n")
 
 
 def get_response(text_prompt, video_path, max_new_tokens):
@@ -164,14 +163,14 @@ for conversation in tqdm(annotations, desc="Processing conversations"):
         })
 
     if counter % 50 == 0:
-        save_json = f"results/videollama3-results-{test_mode}-{test_args}-{counter}.json"
+        save_json = f"results/videollava-results-{test_mode}-{test_args}-{counter}.json"
         with open(save_json, 'w') as f:
             json.dump(qa_results, f, indent=4)
 
     counter += 1
 
 
-save_json = f"results/videollama3-results-{test_mode}-{test_args}.json"
+save_json = f"results/videollava-results-{test_mode}-{test_args}.json"
 
 with open(save_json, 'w') as f:
     json.dump(qa_results, f, indent=4)
